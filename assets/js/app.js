@@ -158,6 +158,17 @@ function tarjetaMision(m, estadoVisual, estadoPorId) {
 
   card.appendChild(crearElemento("h3", "mision-nombre", m.nombre));
 
+  const etiquetasFisicas = {
+    "Confirmado": "🧪 Prueba física confirmada",
+    "Por confirmar": "📋 Registro físico por confirmar",
+    "Preparado": "🛠️ Preparado; falta prueba física",
+    "Siguiente": "🎯 Próxima práctica del laboratorio",
+    "Futura": "🔒 Propuesta futura; no disponible en el kit actual",
+  };
+  if (m.estadoFisico && etiquetasFisicas[m.estadoFisico]) {
+    card.appendChild(crearElemento("p", "mision-estado-fisico", etiquetasFisicas[m.estadoFisico]));
+  }
+
   if (estadoVisual === "completada") {
     const info = estadoPorId[m.id];
     card.appendChild(crearElemento("p", "mision-estado-texto", "✅ Superada" + (info && info.fecha ? ` · ${info.fecha}` : "")));
