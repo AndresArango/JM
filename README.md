@@ -1,109 +1,56 @@
 # El Laboratorio Secreto — Juan Martín, Ingeniero de Redstone
 
-Página de regalo: el "tablero visual" del progreso de Juan Martín en su
-aventura de electrónica. **No tiene backend ni base de datos**: todo el
-estado real vive en un archivo Excel (`data/estado.xlsx`) que tú controlas.
-La página solo lee ese archivo y lo dibuja bonito.
+Tablero visual del progreso de Juan Martín en su laboratorio de electrónica. La plataforma acompaña las prácticas físicas con Arduino UNO R3.
 
-## Cómo funciona el flujo (resumen)
+## Hardware real del proyecto
 
-1. Juan Martín arma el experimento en la vida real.
-2. Tú supervisas y confirmas que funciona.
-3. Abres `data/estado.xlsx`, en la hoja **Misiones** cambias esa fila:
-   - `Estado` → `Completada`
-   - `Fecha_Aprobacion` → la fecha de hoy
-4. Si la misión era parte de una bifurcación (por ejemplo 06 vs 07) y él
-   jugó solo una, puedes dejar la otra en `Pendiente` o marcarla como
-   `Omitida` para que se vea como "ruta no elegida" en vez de "bloqueada".
-5. Si canjea XP disponible por algo (premio, tiempo extra, etc.), agrega
-   una fila en la hoja **Canjes**.
-6. Guardas el archivo, lo subes al repositorio (`git add`, `git commit`,
-   `git push`) — Cloudflare Pages redespliega solo en 1-2 minutos.
-7. Juan Martín entra a la página (o toca "Actualizar laboratorio") y ve
-   su nuevo estado: XP, insignias y la siguiente misión desbloqueada.
+La placa de trabajo es **Arduino UNO R3**, no ESP32. El inventario confirmado y los componentes pendientes de identificación están documentados en [data/INVENTARIO.md](data/INVENTARIO.md).
 
-**Juan Martín nunca puede editar nada por su cuenta** — solo tú, editando
-el Excel fuera de la página.
+El UNO R3 trabaja a 5 V, cuenta con 14 pines digitales (6 con PWM) y 6 entradas analógicas. En el pinout oficial, I2C utiliza A4 (SDA) y A5 (SCL).
 
-## Estructura de carpetas
+## Cómo funciona el progreso
 
-```
-JM/
-├── index.html               ← página que ve Juan Martín
-├── data/
-│   └── estado.xlsx          ← el único archivo que tú editas seguido
-├── assets/
-│   ├── css/style.css        ← estilos (identidad visual del laboratorio)
-│   └── js/
-│       ├── missions.js      ← contenido fijo de cada misión (historia, XP, etc.)
-│       └── app.js           ← motor: lee el Excel y calcula qué se desbloquea
-└── README.md                ← este archivo
-```
+1. Juan Martín construye una práctica físicamente.
+2. El supervisor revisa el montaje y comprueba que funciona.
+3. El supervisor registra la aprobación y fecha en `data/estado.xlsx`.
+4. El archivo Excel se publica junto con el sitio.
+5. La web lee el Excel y representa el progreso, las insignias, XP y el mapa.
 
-## Cómo agregar una misión nueva
+La web **no escribe** en el Excel ni aprueba experimentos automáticamente.
 
-El costo/recompensa de XP y el texto de cada misión **no están en el
-Excel**, están en `assets/js/missions.js` (para que tú no tengas que tocar
-fórmulas ni reescribir historia dentro de una celda). El Excel solo guarda
-si ya se jugó o no.
+## Archivos principales
 
-1. En `missions.js`, copia un bloque del arreglo `MISSIONS` y cambia:
-   `id`, `nombre`, `costoXP`, `recompensaXP`, `requiere` y los textos.
-2. En `estado.xlsx`, agrega una fila nueva en la hoja **Misiones** con el
-   mismo `ID`, `Estado = Pendiente`.
-3. `requiere` controla qué debe estar completado antes de que se muestre
-   esa misión:
-   - `[]` → disponible desde el inicio
-   - `["02"]` → exige la misión 02 completada
-   - `[{ anyOf: ["06","07"] }]` → exige 06 **o** 07 (para bifurcaciones)
+- `index.html`: página del laboratorio.
+- `assets/js/missions.js`: catálogo, objetivos, requisitos, recompensas y estado de evidencia física.
+- `assets/js/app.js`: lectura del Excel y representación de progreso.
+- `assets/js/map.js`: mapa de recorrido generado desde las misiones.
+- `data/estado.xlsx`: registro administrativo de misiones y canjes de XP.
+- `data/INVENTARIO.md`: inventario físico real.
+- `guia/GUIA_SUPERVISOR.md`: guía técnica y bitácora del supervisor.
 
-Las 47 misiones ya están todas en `missions.js` con su fase, tipo, costo
-y recompensa de XP — pero solo **01, 02, 06 y 07** tienen la aventura
-completa escrita (historia, objetivo, equipo, etc.). El resto muestra un
-texto de "contenido en preparación" mientras se van escribiendo, fase por
-fase, en `guia/GUIA_SUPERVISOR.md` (el paso a paso técnico para ti) y en
-`missions.js` (la aventura para Juan Martín).
+## Correspondencia de misiones
 
-### Tipos de requisito que soporta el motor
+- 01–20: cronología de experimentos físicos trabajados. Los que no tienen confirmación suficiente están etiquetados como “Por confirmar” o “Preparado”.
+- 21: detector de agua, siguiente práctica, todavía no probado.
+- 22–47: propuestas futuras; no deben interpretarse como componentes disponibles ni experimentos completados.
 
-- `"05"` → exige la misión 05 completada.
-- `{ anyOf: ["06","07"] }` → exige 06 **o** 07 (bifurcación).
-- `{ countAtLeast: 2, ids: [...] }` → exige al menos 2 completadas de esa lista.
-- `{ canjeTipo: "cualquiera" }` → exige al menos un canje registrado (o de un tipo específico: `"Bloques"`, `"Componente"`, `"Nivel"`, `"Premio"`).
+Los IDs se conservan para mantener la relación con el Excel. Si se decide cambiar la numeración en el futuro, habrá que actualizar también la hoja **Misiones** de `data/estado.xlsx`.
 
-### Mapa de recorrido
+## Cómo se agrega una nueva práctica
 
-`assets/js/map.js` dibuja el camino tipo tablero de juego a partir de la
-misma estructura de `missions.js` — no hay que mantenerlo aparte. Las
-misiones principales, retos, especiales y rutas forman el sendero
-central; los bonus y la misión secreta aparecen como cofres a los lados,
-conectados a la misión de la que dependen. Se actualiza solo con cada
-`estado.xlsx` nuevo.
+1. Confirmar primero que el componente existe físicamente.
+2. Diseñar y probar el circuito en Arduino UNO R3.
+3. Documentar pinout, conexiones, código y solución de errores en la guía.
+4. Agregar la misión al catálogo sin cambiar IDs ya registrados.
+5. Añadir la fila correspondiente en el Excel si se amplía el catálogo.
 
-## Publicar en Cloudflare Pages (nueva URL, mismo repositorio)
+## Seguridad y referencia técnica
 
-Como quieres una URL nueva sin mezclar esto con el proyecto de ventas, la
-forma más simple es crear un **segundo proyecto de Cloudflare Pages** que
-apunte al mismo repositorio de GitHub, pero con una carpeta raíz distinta:
+No conectar motores directamente a pines del Arduino. Verificar siempre voltaje, polaridad y pinout de cada módulo. Mantener agua lejos del UNO, USB y protoboard durante la práctica del sensor de agua.
 
-1. En [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-2. Elige el mismo repositorio de GitHub que ya usas para ventas.
-3. En **Build settings**:
-   - Framework preset: `None`
-   - Build command: *(vacío, no hace falta)*
-   - Build output directory / Root directory: `JM`
-4. Ponle un nombre de proyecto distinto (por ejemplo `laboratorio-jm`) —
-   Cloudflare te da una URL tipo `laboratorio-jm.pages.dev` automáticamente,
-   separada por completo del proyecto de ventas.
-5. Cada vez que hagas `git push` con cambios dentro de `JM/`, este
-   proyecto se redespliega solo (igual que el de ventas).
+- [Especificaciones oficiales Arduino UNO Rev3](https://store.arduino.cc/products/arduino-uno-rev3)
+- [Pinout oficial Arduino UNO R3](https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf)
 
-Si prefieres un dominio propio en vez del `.pages.dev`, se agrega después
-en **Custom domains** dentro de ese mismo proyecto — dime si quieres que lo
-dejemos armado también.
+## Publicación
 
-## Nota técnica
-
-La página lee `estado.xlsx` directamente en el navegador (con la librería
-SheetJS, cargada desde un CDN) — no necesitas convertir el Excel a nada
-antes de subirlo, tal cual lo guardas desde Excel funciona.
+El sitio es estático y puede publicarse en Cloudflare Pages desde el repositorio. Si el proyecto está configurado con despliegue automático, cada push a la rama conectada provoca una nueva publicación.
