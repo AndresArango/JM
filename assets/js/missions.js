@@ -84,7 +84,7 @@ const MISSIONS = [
   {
     id: "06", nombre: "Tres botones y tres luces", fase: 1, tipo: "Principal",
     costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
-    requiere: ["05"],
+    requiere: ["04"],
     insignia: "Maestro del Clic",
     historia: "Controlar tres LEDs mediante tres botones independientes.",
     objetivo: "Cada botón debe controlar su propia luz.",
@@ -144,7 +144,7 @@ const MISSIONS = [
   {
     id: "11", nombre: "Primer sonido", fase: 2, tipo: "Principal",
     costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
-    requiere: ["10"],
+    requiere: ["08"],
     
     historia: "Conectar un buzzer y producir el primer sonido controlado.",
     objetivo: "Hacer sonar el buzzer desde una salida digital.",
@@ -216,7 +216,7 @@ const MISSIONS = [
   {
     id: "17", nombre: "Estación meteorológica DHT11", fase: 3, tipo: "Principal",
     costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
-    requiere: ["16"],
+    requiere: ["15"],
     insignia: "Explorador del Clima",
     historia: "Leer temperatura y humedad ambiente con el módulo DHT11.",
     objetivo: "Mostrar ambas mediciones en el monitor serie.",
@@ -240,7 +240,7 @@ const MISSIONS = [
   {
     id: "19", nombre: "Detector de oscuridad LDR", fase: 3, tipo: "Principal",
     costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
-    requiere: ["18"],
+    requiere: ["17"],
     insignia: "Ojo de Halcón",
     historia: "Leer una fotoresistencia y comparar sus valores con distintas condiciones de luz.",
     objetivo: "Identificar los valores en luz intensa, ambiente y oscuridad.",
@@ -329,10 +329,8 @@ const MISSIONS = [
     equipo: "Arduino UNO R3 · protoboard · sensor de la misión 25 o 26 · pantalla OLED de la misión 27",
     descubrimiento: "Combinar un sensor con una salida de información es la base de casi cualquier sistema de vigilancia real.",
     desbloquea: "Fase 4 — Ingeniero de Redstone" },
-  { id: "29", nombre: "El mapa de sensores", fase: 3, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+15 bloques magnéticos", mapaAnclaje: "24", requiere: [{ countAtLeast: 2, ids: ["20", "22", "24", "25", "26"] }] },
-    estadoFisico: "Futura",
-  { id: "30", nombre: "El código secreto del sensor", fase: 3, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "Acceso anticipado a 1 sensor de Fase 4", mapaAnclaje: "27", requiere: [{ canjeTipo: "cualquiera" }] },
-    estadoFisico: "Futura",
+  { id: "29", nombre: "El mapa de sensores", fase: 3, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+15 bloques magnéticos", mapaAnclaje: "24", requiere: [{ countAtLeast: 2, ids: ["20", "22", "24", "25", "26"] }], estadoFisico: "Futura" },
+  { id: "30", nombre: "El código secreto del sensor", fase: 3, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "Acceso anticipado a 1 sensor de Fase 4", mapaAnclaje: "27", requiere: [{ canjeTipo: "cualquiera" }], estadoFisico: "Futura" },
 
   // ---------------------------------------------------------------- FASE 4
   { id: "31", nombre: "El guardián de temperatura", fase: 4, tipo: "Principal", costoXP: 30, recompensaXP: 35, requiere: ["28"],
@@ -407,8 +405,7 @@ const MISSIONS = [
     equipo: "Cualquier circuito ya armado, con una falla intencional preparada por el supervisor",
     descubrimiento: "Diagnosticar es una habilidad tan importante como construir: revisar por partes, no adivinar.",
     desbloquea: "Fase 5 — Inventor" },
-  { id: "40", nombre: "La fábrica de piezas", fase: 4, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+20 bloques magnéticos", requiere: ["37"] },
-    estadoFisico: "Futura",
+  { id: "40", nombre: "La fábrica de piezas", fase: 4, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+20 bloques magnéticos", requiere: ["37"], estadoFisico: "Futura" },
 
   // ---------------------------------------------------------------- FASE 5
   { id: "41", nombre: "El reto de los tres componentes", fase: 5, tipo: "Reto", costoXP: 35, recompensaXP: 40, requiere: ["39"],
@@ -435,8 +432,7 @@ const MISSIONS = [
     equipo: "Dos sensores a elección, entre los ya desbloqueados",
     descubrimiento: "Llegado este punto, ya tienes todas las piezas para inventar — el reto ya no es aprender, es decidir.",
     desbloquea: "Misión 46 — El gran proyecto" },
-  { id: "44", nombre: "La máquina inútil", fase: 5, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+15 bloques magnéticos", requiere: ["41"] },
-    estadoFisico: "Futura",
+  { id: "44", nombre: "La máquina inútil", fase: 5, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+15 bloques magnéticos", requiere: ["41"], estadoFisico: "Futura" },
   { id: "45", nombre: "El invento imposible", fase: 5, tipo: "Secreta", costoXP: 0, recompensaXP: 40, mapaAnclaje: "43", requiere: ["44"],
     estadoFisico: "Futura",
     historia: "No hay nota esta vez. Solo una pregunta escrita a mano, casi escondida: \u201c¿Qué inventarías si nadie te dijera que es imposible?\u201d",
