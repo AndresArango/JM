@@ -10,41 +10,152 @@
 const DATA_PATH = "data/estado.xlsx";
 const DATA_URL = DATA_PATH + "?v=" + Date.now(); // evita caché del navegador
 
+function normalizarEncabezado(valor) {
+  return String(valor ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+}
+
+function localizarTabla(sheet, gruposRequeridos, nombreHoja) {
+  if (!sheet) throw new Error('No existe la hoja "' + nombreHoja + '"');
+
+  // No dependemos de que el encabezado permanezca exactamente en la fila 5.
+  const filas = XLSX.utils.sheet_to_json(sheet, {
+    header: 1,
+    defval: "",
+    raw: false,
+  });
+  const limite = Math.min(filas.length, 20);
+
+  for (let i = 0; i < limite; i++) {
+    const encabezados = filas[i].map(normalizarEncabezado);
+    const coincide = gruposRequeridos.every((grupo) =>
+      grupo.some((alias) => encabezados.includes(alias))
+    );
+    if (coincide) {
+      return {
+        encabezados,
+        filas: filas.slice(i + 1),
+      };
+    }
+  }
+
+  throw new Error(
+    'No encontré los encabezados necesarios en la hoja "' +
+    nombreHoja +
+    '". Revisa los nombres de las columnas.'
+  );
+}
+
+function obtenerValor(fila, encabezados, aliases) {
+  const indice = encabezados.findIndex((h) => aliases.includes(h));
+  return indice < 0 ? "" : (fila[indice] ?? "");
+}
+
+function textoFecha(valor) {
+  if (valor instanceof Date && !Number.isNaN(valor.getTime())) {
+    return valor.toLocaleDateString("es-CO");
+  }
+  return String(valor ?? "").trim();
+}
+
 async function cargarEstado() {
-  if (typeof XLSX === "undefined") throw new Error("No se cargó la librería para leer Excel");
+  if (typeof XLSX === "undefined") {
+    throw new Error("No se cargó la librería para leer Excel");
+  }
+
   const res = await fetch(DATA_URL, { cache: "no-store" });
-  if (!res.ok) throw new Error("No se pudo leer " + DATA_PATH + " (HTTP " + res.status + ")");
+  if (!res.ok) {
+    throw new Error("No se pudo leer " + DATA_PATH + " (HTTP " + res.status + ")");
+  }
+
   const buf = await res.arrayBuffer();
   const wb = XLSX.read(buf, { type: "array", cellDates: true });
 
-  const misionesSheet = wb.Sheets["Misiones"];
-  const canjesSheet = wb.Sheets["Canjes"];
-  if (!misionesSheet) throw new Error('El Excel no tiene una hoja llamada "Misiones"');
-
-  const misionesRows = XLSX.utils.sheet_to_json(misionesSheet, { defval: "", range: 4 });
-  const canjesRows = canjesSheet
-    ? XLSX.utils.sheet_to_json(canjesSheet, { defval: "", range: 4 })
-    : [];
+  const tablaMisiones = localizarTabla(
+    wb.Sheets["Misiones"],
+    [["id", "mision_id", "numero"], ["estado", "status"]],
+    "Misiones"
+  );
+  const tablaCanjes = wb.Sheets["Canjes"]
+    ? localizarTabla(
+        wb.Sheets["Canjes"],
+        [["fecha", "fecha_canje", "fecha_de_canje"], ["xp_gastado", "xp", "puntos_xp"]],
+        "Canjes"
+      )
+    : { encabezados: [], filas: [] };
 
   const estadoPorId = {};
-  misionesRows.forEach((row) => {
-    if (row.ID === "" || row.ID === undefined || row.ID === null) return;
-    const id = String(row.ID).trim().padStart(2, "0");
-    const estado = String(row.Estado || "Pendiente").trim();
+  const idsDuplicados = [];
+
+  tablaMisiones.filas.forEach((fila) => {
+    const valorId = obtenerValor(fila, tablaMisiones.encabezados, ["id", "mision_id", "numero"]);
+    if (String(valorId).trim() === "") return;
+
+    const id = String(valorId).trim().padStart(2, "0");
+    if (estadoPorId[id]) {
+      idsDuplicados.push(id);
+      return;
+    }
+
+    const valorEstado = String(
+      obtenerValor(fila, tablaMisiones.encabezados, ["estado", "status"]) || "Pendiente"
+    ).trim().toLowerCase();
+
+    const estadosValidos = {
+      pendiente: "Pendiente",
+      completada: "Completada",
+      completado: "Completada",
+      omitida: "Omitida",
+    };
+    if (!estadosValidos[valorEstado]) {
+      throw new Error('Estado "' + valorEstado + '" no válido para la misión ' + id);
+    }
+
+    const fecha = obtenerValor(
+      fila,
+      tablaMisiones.encabezados,
+      ["fecha_aprobacion", "fecha_de_aprobacion", "fecha"]
+    );
+
     estadoPorId[id] = {
-      estado: estado || "Pendiente",
-      fecha: row.Fecha_Aprobacion || "",
+      estado: estadosValidos[valorEstado],
+      fecha: textoFecha(fecha),
     };
   });
 
-  // El registro solo considera un canje cuando tiene fecha: evita sumar filas incompletas.
-  const canjes = canjesRows.filter((r) => r.Fecha !== "" && r.Fecha !== undefined && r.Fecha !== null);
-  const xpCanjeada = canjes.reduce((sum, r) => sum + (Number(r.XP_Gastado) || 0), 0);
+  if (idsDuplicados.length) {
+    throw new Error("Hay IDs duplicados en la hoja Misiones: " + [...new Set(idsDuplicados)].join(", "));
+  }
 
   const idsFaltantes = MISSIONS.filter((m) => !estadoPorId[m.id]).map((m) => m.id);
   if (idsFaltantes.length) {
     throw new Error("Faltan IDs en la hoja Misiones: " + idsFaltantes.join(", "));
   }
+
+  const idsDesconocidos = Object.keys(estadoPorId).filter(
+    (id) => !MISSIONS.some((m) => m.id === id)
+  );
+  if (idsDesconocidos.length) {
+    throw new Error("Hay IDs que no existen en missions.js: " + idsDesconocidos.join(", "));
+  }
+
+  const canjes = tablaCanjes.filas
+    .map((fila) => ({
+      Fecha: obtenerValor(fila, tablaCanjes.encabezados, ["fecha", "fecha_canje", "fecha_de_canje"]),
+      Tipo: obtenerValor(fila, tablaCanjes.encabezados, ["tipo", "tipo_canje"]),
+      XP_Gastado: obtenerValor(fila, tablaCanjes.encabezados, ["xp_gastado", "xp", "puntos_xp"]),
+    }))
+    .filter((canje) => textoFecha(canje.Fecha) !== "");
+
+  const xpCanjeada = canjes.reduce((sum, canje) => {
+    const valor = Number(String(canje.XP_Gastado).replace(",", "."));
+    return sum + (Number.isFinite(valor) ? valor : 0);
+  }, 0);
 
   return { estadoPorId, canjes, xpCanjeada };
 }
