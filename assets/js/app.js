@@ -85,8 +85,6 @@ function estadoVisualDeMision(estadoPorId, canjes, m) {
   const info = estadoPorId[m.id];
   if (info && info.estado === "Completada") return "completada";
   if (info && info.estado === "Omitida") return "omitida";
-  // Una misión futura no se desbloquea solo por cumplir requisitos de XP.
-  if (m.estadoFisico === "Futura") return "bloqueada";
   return requisitoCumplido(estadoPorId, canjes, m.requiere) ? "disponible" : "bloqueada";
 }
 
