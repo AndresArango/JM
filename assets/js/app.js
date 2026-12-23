@@ -7,13 +7,15 @@
  * (y eso solo lo hace el supervisor, subiendo un nuevo estado.xlsx).
  */
 
-const DATA_URL = "data/estado.xlsx?_=" + Date.now(); // evita caché del navegador
+const DATA_PATH = "data/estado.xlsx";
+const DATA_URL = DATA_PATH + "?v=" + Date.now(); // evita caché del navegador
 
 async function cargarEstado() {
+  if (typeof XLSX === "undefined") throw new Error("No se cargó la librería para leer Excel");
   const res = await fetch(DATA_URL, { cache: "no-store" });
-  if (!res.ok) throw new Error("No se encontró data/estado.xlsx");
+  if (!res.ok) throw new Error("No se pudo leer " + DATA_PATH + " (HTTP " + res.status + ")");
   const buf = await res.arrayBuffer();
-  const wb = XLSX.read(buf, { type: "array" });
+  const wb = XLSX.read(buf, { type: "array", cellDates: true });
 
   const misionesSheet = wb.Sheets["Misiones"];
   const canjesSheet = wb.Sheets["Canjes"];
@@ -26,17 +28,23 @@ async function cargarEstado() {
 
   const estadoPorId = {};
   misionesRows.forEach((row) => {
-    if (row.ID === "" || row.ID === undefined) return;
+    if (row.ID === "" || row.ID === undefined || row.ID === null) return;
     const id = String(row.ID).trim().padStart(2, "0");
+    const estado = String(row.Estado || "Pendiente").trim();
     estadoPorId[id] = {
-      estado: String(row.Estado || "Pendiente").trim(),
+      estado: estado || "Pendiente",
       fecha: row.Fecha_Aprobacion || "",
     };
   });
 
-  // Solo cuentan como "canje real" las filas con Fecha (evita contar filas de ejemplo vacías)
-  const canjes = canjesRows.filter((r) => r.Fecha || r.Tipo || r.Descripcion);
+  // El registro solo considera un canje cuando tiene fecha: evita sumar filas incompletas.
+  const canjes = canjesRows.filter((r) => r.Fecha !== "" && r.Fecha !== undefined && r.Fecha !== null);
   const xpCanjeada = canjes.reduce((sum, r) => sum + (Number(r.XP_Gastado) || 0), 0);
+
+  const idsFaltantes = MISSIONS.filter((m) => !estadoPorId[m.id]).map((m) => m.id);
+  if (idsFaltantes.length) {
+    throw new Error("Faltan IDs en la hoja Misiones: " + idsFaltantes.join(", "));
+  }
 
   return { estadoPorId, canjes, xpCanjeada };
 }
@@ -119,6 +127,7 @@ function renderCabecera(xpTotal, xpDisponible, completadas, totalMisiones) {
   cabecera.appendChild(bloque(xpTotal, "XP total"));
   cabecera.appendChild(bloque(xpDisponible, "XP disponible"));
   cabecera.appendChild(bloque(`${completadas}/${totalMisiones}`, "Misiones superadas"));
+  cabecera.appendChild(bloque(totalMisiones - completadas, "Misiones pendientes"));
 }
 
 function renderInsignias(estadoPorId) {
@@ -127,7 +136,7 @@ function renderInsignias(estadoPorId) {
   const conseguidas = MISSIONS.filter((m) => estaCompletada(estadoPorId, m.id) && m.insignia);
 
   if (conseguidas.length === 0) {
-    cont.appendChild(crearElemento("p", "insignias-vacio", "Todavía no hay insignias en la vitrina. ¡La primera está muy cerca!"));
+    cont.appendChild(crearElemento("p", "insignias-vacio", "Todavía no hay insignias en la vitrina. La primera se gana al validar una misión."));
     return;
   }
   conseguidas.forEach((m) => {
@@ -166,7 +175,7 @@ function tarjetaMision(m, estadoVisual, estadoPorId) {
   } else if (estadoVisual === "omitida") {
     card.appendChild(crearElemento("p", "mision-estado-texto", "↩️ Ruta no elegida esta vez"));
   } else if (estadoVisual === "disponible") {
-    card.appendChild(crearElemento("p", "mision-estado-texto", "🔓 ¡Disponible ahora!"));
+    card.appendChild(crearElemento("p", "mision-estado-texto", "🎯 Pendiente · primera misión disponible"));
     card.appendChild(crearElemento("p", "mision-detalle", m.historia || "Esta aventura todavía se está escribiendo — pronto tendrá su historia completa."));
     if (m.objetivo) card.appendChild(crearElemento("p", "mision-objetivo", `<strong>Objetivo:</strong> ${m.objetivo}`));
     if (m.prediccion) card.appendChild(crearElemento("p", "mision-pregunta", `<strong>Antes de empezar:</strong> ${m.prediccion}`));
@@ -174,8 +183,8 @@ function tarjetaMision(m, estadoVisual, estadoPorId) {
     card.appendChild(crearElemento("p", "mision-recompensa", `Recompensa: +${m.recompensaXP} XP${m.elementoAdquiere ? " · " + m.elementoAdquiere : ""}`));
   } else {
     const req = nombreRequisito(m.requiere);
-    card.appendChild(crearElemento("p", "mision-estado-texto", "🔒 Bloqueada"));
-    card.appendChild(crearElemento("p", "mision-detalle", req ? `Se abre cuando completes: ${req}` : "Todavía no se puede abrir esta puerta."));
+    card.appendChild(crearElemento("p", "mision-estado-texto", "🔒 Pendiente · aún no disponible"));
+    card.appendChild(crearElemento("p", "mision-detalle", req ? `Se habilita cuando completes: ${req}` : "Todavía no se puede abrir esta puerta."));
   }
   return card;
 }
