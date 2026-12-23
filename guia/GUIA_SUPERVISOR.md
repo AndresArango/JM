@@ -1,7 +1,7 @@
 # Guía del Supervisor — El Laboratorio Secreto
 ## Versión ajustada al kit físico Arduino UNO R3
 
-Esta guía describe el laboratorio que realmente tenemos con Juan Martín. La prioridad es que la plataforma virtual represente los componentes disponibles y los experimentos realizados, no un kit idealizado.
+Esta guía describe el laboratorio que realmente tenemos con Juan Martín. La prioridad es que la plataforma represente el kit real y el progreso validado en el nuevo ciclo. **Reinicio oficial: las 47 misiones comienzan en Pendiente.** Las pruebas anteriores son antecedentes de aprendizaje, no aprobaciones ni XP de este ciclo.
 
 ## 1. Plataforma y reglas eléctricas
 
@@ -50,9 +50,11 @@ El inventario detallado y su estado se mantiene en [data/INVENTARIO.md](../data/
 ### No registrar como disponibles hasta confirmarlos o adquirirlos
 LED RGB, relé, PIR HC-SR501, sensor IR de obstáculos, pantalla OLED, motor y hélice.
 
-## 3. Bitácora de experimentos físicos
+## 3. Bitácora y reinicio del progreso
 
-Los números se conservan para mantener la correspondencia con el Excel. El estado físico se separa del estado de XP que registra `data/estado.xlsx`.
+Los números se conservan para mantener la correspondencia con el Excel. Aunque existen pruebas y montajes anteriores documentados, el proyecto oficial comienza desde cero: **ninguna misión está completada y no se acredita XP previo**. El historial anterior queda únicamente como referencia en las hojas `Historial_*_Original` y `Conciliacion` del Excel.
+
+La tabla siguiente es una referencia histórica de lo que se había probado antes del reinicio; no representa el estado actual de las misiones:
 
 | N.º | Experimento | Estado de evidencia |
 |---:|---|---|
@@ -114,6 +116,8 @@ No se fija todavía un pin analógico ni una polaridad de lectura: primero debem
 Las misiones 22–47 se conservan como ideas de aprendizaje y expansión, pero quedan marcadas como **Futuras**. Algunas requieren componentes que no están confirmados en el inventario actual. No deben desbloquearse ni presentarse como prácticas ya realizadas solo porque aparezcan en el mapa.
 
 ## 8. Flujo de aprobación y XP
+
+El saldo inicial del nuevo ciclo es **0 XP** y las 47 misiones están **Pendientes**. Una práctica previa no se marca como completada por haber funcionado antes del reinicio.
 
 - La web muestra el contenido fijo de `assets/js/missions.js`.
 - `data/estado.xlsx` conserva el estado administrativo de las misiones y los canjes de XP.
