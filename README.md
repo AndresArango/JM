@@ -16,7 +16,7 @@ El UNO R3 trabaja a 5 V, cuenta con 14 pines digitales (6 con PWM) y 6 entradas 
 4. El archivo Excel se publica junto con el sitio.
 5. La web lee el Excel y representa el progreso, las insignias, XP y el mapa.
 
-La web **no escribe** en el Excel ni aprueba experimentos automáticamente.
+La web **no escribe** en el Excel ni aprueba experimentos automáticamente. El ciclo oficial comienza desde cero: las 47 misiones están en `Pendiente`; las pruebas anteriores se conservan como referencia histórica y no otorgan XP ni misiones superadas.
 
 ## Archivos principales
 
@@ -28,13 +28,14 @@ La web **no escribe** en el Excel ni aprueba experimentos automáticamente.
 - `data/INVENTARIO.md`: inventario físico real.
 - `guia/GUIA_SUPERVISOR.md`: guía técnica y bitácora del supervisor.
 
-## Correspondencia de misiones
+## Estado del proyecto al reinicio
 
-- 01–20: cronología de experimentos físicos trabajados. Los que no tienen confirmación suficiente están etiquetados como “Por confirmar” o “Preparado”.
-- 21: detector de agua, siguiente práctica, todavía no probado.
-- 22–47: propuestas futuras; no deben interpretarse como componentes disponibles ni experimentos completados.
-
-Los IDs se conservan para mantener la relación con el Excel. Si se decide cambiar la numeración en el futuro, habrá que actualizar también la hoja **Misiones** de `data/estado.xlsx`.
+- Las 47 misiones comienzan en estado `Pendiente`.
+- Ninguna prueba anterior se acredita como completada en este nuevo ciclo.
+- La primera misión se habilita según sus requisitos; las siguientes se van abriendo al validar las anteriores.
+- El saldo inicial de XP es 0. Solo se suman recompensas al aprobar una práctica nueva.
+- Las hojas `Historial_Misiones_Original`, `Historial_Canjes_Original` y `Conciliacion` conservan el respaldo del registro anterior.
+- Las misiones 22–47 son una hoja de ruta futura y deben revisarse contra el inventario real antes de ejecutarse.
 
 ## Cómo se agrega una nueva práctica
 
