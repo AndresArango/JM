@@ -14,16 +14,15 @@
  *   { countAtLeast: 2, ids: [...] }   -> exige al menos 2 completadas de esa lista
  *   { canjeTipo: "cualquiera" }       -> exige al menos un canje registrado (de cualquier tipo)
  *
- * Las misiones 01–20 reflejan la bitácora física conocida; 21 es la
- * siguiente práctica. Desde 22 en adelante son propuestas futuras y no
- * deben confundirse con componentes o experimentos ya probados.
+ * Reinicio oficial del proyecto: todas las misiones comienzan en Pendiente.
+ * Las pruebas anteriores son referencia, no progreso acreditado ni XP.
  */
 
 const MISSIONS = [
   // ---------------------------------------------------------------- FASE 1
   {
     id: "01", nombre: "Primer LED encendido", fase: 1, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: [],
     insignia: "Domador de Electrones",
     historia: "Construir el primer circuito con un LED y una resistencia en el Arduino UNO R3.",
@@ -35,7 +34,7 @@ const MISSIONS = [
   },
   {
     id: "02", nombre: "LED intermitente", fase: 1, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["01"],
     
     historia: "Usar el mismo circuito para hacer que el LED se encienda y apague repetidamente.",
@@ -47,7 +46,7 @@ const MISSIONS = [
   },
   {
     id: "03", nombre: "Semáforo de tres luces", fase: 1, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["02"],
     insignia: "Maestro de las Luces",
     historia: "Controlar tres LEDs rojo, amarillo y verde en una secuencia.",
@@ -59,7 +58,7 @@ const MISSIONS = [
   },
   {
     id: "04", nombre: "Semáforo con botón", fase: 1, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["03"],
     
     historia: "Agregar un botón para intervenir en el funcionamiento del semáforo.",
@@ -71,7 +70,7 @@ const MISSIONS = [
   },
   {
     id: "05", nombre: "Paso peatonal", fase: 1, tipo: "Reto",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Por confirmar",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["04"],
     
     historia: "Ampliar el semáforo con una secuencia de paso peatonal.",
@@ -83,7 +82,7 @@ const MISSIONS = [
   },
   {
     id: "06", nombre: "Tres botones y tres luces", fase: 1, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["04"],
     insignia: "Maestro del Clic",
     historia: "Controlar tres LEDs mediante tres botones independientes.",
@@ -95,7 +94,7 @@ const MISSIONS = [
   },
   {
     id: "07", nombre: "Control de brillo", fase: 1, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["06"],
     insignia: "Domador del Dial",
     historia: "Usar un potenciómetro para variar el brillo de un LED.",
@@ -107,7 +106,7 @@ const MISSIONS = [
   },
   {
     id: "08", nombre: "Control de parpadeo", fase: 1, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["07"],
     
     historia: "Usar el potenciómetro para variar la velocidad del parpadeo.",
@@ -119,7 +118,7 @@ const MISSIONS = [
   },
   {
     id: "09", nombre: "Semáforo con potenciómetro", fase: 1, tipo: "Reto",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Por confirmar",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["08"],
     
     historia: "Combinar el semáforo con el control analógico del potenciómetro.",
@@ -131,7 +130,7 @@ const MISSIONS = [
   },
   {
     id: "10", nombre: "Semáforo con tiempos variables", fase: 1, tipo: "Reto",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Por confirmar",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["09"],
     
     historia: "Ajustar los tiempos de la secuencia del semáforo mediante variables y lógica de programa.",
@@ -143,7 +142,7 @@ const MISSIONS = [
   },
   {
     id: "11", nombre: "Primer sonido", fase: 2, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["08"],
     
     historia: "Conectar un buzzer y producir el primer sonido controlado.",
@@ -155,7 +154,7 @@ const MISSIONS = [
   },
   {
     id: "12", nombre: "Ritmos y alarmas", fase: 2, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["11"],
     
     historia: "Crear patrones de sonidos cortos, largos y pausas.",
@@ -167,7 +166,7 @@ const MISSIONS = [
   },
   {
     id: "13", nombre: "Laboratorio de frecuencias", fase: 2, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["12"],
     insignia: "Maestro de Frecuencias",
     historia: "Explorar distintas frecuencias con el buzzer pasivo y construir una escala de tonos.",
@@ -179,7 +178,7 @@ const MISSIONS = [
   },
   {
     id: "14", nombre: "Alarma secreta", fase: 2, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["13"],
     
     historia: "Construir una alarma con sonidos y condiciones de activación.",
@@ -191,7 +190,7 @@ const MISSIONS = [
   },
   {
     id: "15", nombre: "Teclado musical", fase: 2, tipo: "Reto",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["14"],
     insignia: "Músico del Laboratorio",
     historia: "Convertir botones en teclas que producen diferentes notas.",
@@ -203,7 +202,7 @@ const MISSIONS = [
   },
   {
     id: "16", nombre: "Semáforo sonoro", fase: 2, tipo: "Reto",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Preparado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["15"],
     
     historia: "Integrar señales sonoras con los estados de un semáforo.",
@@ -215,7 +214,7 @@ const MISSIONS = [
   },
   {
     id: "17", nombre: "Estación meteorológica DHT11", fase: 3, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["15"],
     insignia: "Explorador del Clima",
     historia: "Leer temperatura y humedad ambiente con el módulo DHT11.",
@@ -227,7 +226,7 @@ const MISSIONS = [
   },
   {
     id: "18", nombre: "Alarma de temperatura", fase: 3, tipo: "Reto",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Preparado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["17"],
     
     historia: "Usar la lectura del DHT11 para activar una alerta cuando se cumpla un umbral de temperatura.",
@@ -239,7 +238,7 @@ const MISSIONS = [
   },
   {
     id: "19", nombre: "Detector de oscuridad LDR", fase: 3, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["17"],
     insignia: "Ojo de Halcón",
     historia: "Leer una fotoresistencia y comparar sus valores con distintas condiciones de luz.",
@@ -251,7 +250,7 @@ const MISSIONS = [
   },
   {
     id: "20", nombre: "Lámpara automática", fase: 3, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Confirmado",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["19"],
     insignia: "Automatizador de Luz",
     historia: "Usar el LDR para encender automáticamente un LED según el nivel de iluminación.",
@@ -263,7 +262,7 @@ const MISSIONS = [
   },
   {
     id: "21", nombre: "Detector de agua", fase: 3, tipo: "Principal",
-    costoXP: 0, recompensaXP: 20, estadoFisico: "Siguiente",
+    costoXP: 0, recompensaXP: 20, estadoFisico: "Pendiente",
     requiere: ["20"],
     
     historia: "Probar el sensor de agua disponible y observar cómo cambia su lectura al entrar en contacto con agua.",
@@ -274,7 +273,7 @@ const MISSIONS = [
     desbloquea: "Misión 22 — La alarma del agua",
   },
   { id: "22", nombre: "El sensor que ve", fase: 3, tipo: "Principal", costoXP: 25, recompensaXP: 30, elementoAdquiere: "Fotoresistencia", insignia: "Ojo de Halcón", requiere: ["21"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "Una piecita pequeña con una superficie ondulada llega a la mesa. Al taparla con la mano, algo cambia en sus valores. \u201cEste componente no ve como un ojo\u201d, dice la nota, \u201cpero sabe cuándo hay luz y cuándo no.\u201d",
     objetivo: "Leer el valor de una fotoresistencia y usarlo para detectar si el ambiente está claro u oscuro.",
     prediccion: "¿Qué valor esperas ver cuando tapas el sensor con la mano? ¿Sube o baja?",
@@ -282,7 +281,7 @@ const MISSIONS = [
     descubrimiento: "Muchos sensores no \u2018saben\u2019 nada por sí mismos: cambian una propiedad eléctrica, y el programa decide qué significa ese cambio.",
     desbloquea: "Misión 23 — La luz fantasma" },
   { id: "23", nombre: "La luz fantasma", fase: 3, tipo: "Reto", costoXP: 25, recompensaXP: 35, requiere: ["22"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio te reta: \u201cAhora que puedes medir la luz, ¿puedes hacer que algo reaccione solo cuando cambia?\u201d",
     objetivo: "Programar una reacción automática (por ejemplo, encender un LED) cuando la luz baja de cierto nivel.",
     prediccion: "¿Qué nivel de luz crees que deberías usar como línea entre \u2018claro\u2019 y \u2018oscuro\u2019?",
@@ -290,7 +289,7 @@ const MISSIONS = [
     descubrimiento: "Comparar un valor contra un límite (un \u2018umbral\u2019) es la base de casi toda decisión automática.",
     desbloquea: "Misión 24 — El detector de obstáculos" },
   { id: "24", nombre: "El detector de obstáculos", fase: 3, tipo: "Principal", costoXP: 25, recompensaXP: 30, elementoAdquiere: "Módulo IR obstáculos", requiere: ["23"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "Una plaquita nueva con dos pequeños lentes llega a la mesa. \u201cEsta no mide luz ambiente\u201d, dice la nota. \u201cEsta manda su propia luz invisible, y escucha si algo se la devuelve.\u201d",
     objetivo: "Usar el módulo de evasión de obstáculos para detectar si hay algo cerca.",
     prediccion: "¿A qué distancia crees que el sensor deja de detectar el objeto?",
@@ -298,7 +297,7 @@ const MISSIONS = [
     descubrimiento: "Algunos sensores no miden el ambiente: mandan una señal propia y miden lo que regresa — así funciona detectar \u2018presencia\u2019.",
     desbloquea: "Misión 25 y Misión 26" },
   { id: "25", nombre: "¿Hay alguien ahí?", fase: 3, tipo: "Ruta A", rutaGrupo: "fork-2", costoXP: 30, recompensaXP: 35, elementoAdquiere: "Sensor PIR", insignia: "Centinela del Laboratorio", requiere: ["24"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "Un sensor con una cúpula blanca en forma de domo llega a la mesa. \u201cEste no manda nada\u201d, dice la nota. \u201cSolo escucha el calor que todos los seres vivos emiten.\u201d",
     objetivo: "Usar el sensor de movimiento PIR para detectar cuando alguien entra a la habitación.",
     prediccion: "¿Qué crees que pasa si te quedas completamente quieto frente al sensor?",
@@ -306,7 +305,7 @@ const MISSIONS = [
     descubrimiento: "El PIR no detecta movimiento en sí: detecta cambios de calor, y el movimiento normalmente los provoca.",
     desbloquea: "Misión 27 — La pantalla secreta" },
   { id: "26", nombre: "El oído electrónico", fase: 3, tipo: "Ruta B", rutaGrupo: "fork-2", costoXP: 30, recompensaXP: 35, elementoAdquiere: "Patrones de buzzer", requiere: ["24"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "En vez del sensor de calor, el laboratorio te devuelve el buzzer, pero con una tarea distinta: \u201cUn patrón de sonido también puede ser una forma de vigilar\u201d, dice la nota.",
     objetivo: "Diseñar un patrón de sonido único que sirva como \u2018firma\u2019 de alerta, distinta a las anteriores.",
     prediccion: "¿Qué patrón te parece más fácil de reconocer sin mirar la pantalla?",
@@ -314,7 +313,7 @@ const MISSIONS = [
     descubrimiento: "No toda vigilancia necesita un sensor nuevo — a veces basta con usar lo que ya tienes de una forma distinta.",
     desbloquea: "Misión 27 — La pantalla secreta" },
   { id: "27", nombre: "La pantalla secreta", fase: 3, tipo: "Principal", costoXP: 30, recompensaXP: 35, elementoAdquiere: "Pantalla OLED", insignia: "Voz del Laboratorio", requiere: [{ anyOf: ["25", "26"] }],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "Una pequeña pantalla negra, del tamaño de una estampilla, aparece sobre la mesa. \u201cHasta ahora el laboratorio te ha hablado con luces y sonidos\u201d, dice la nota. \u201cAhora puede escribirte directamente.\u201d",
     objetivo: "Conectar la pantalla OLED y mostrar tu primer mensaje de texto.",
     prediccion: "¿Qué mensaje crees que debería mostrar el laboratorio cuando detecta movimiento o algo cerca?",
@@ -322,19 +321,19 @@ const MISSIONS = [
     descubrimiento: "Una pantalla no es solo una salida más: es la primera vez que el laboratorio te da información en palabras, no solo en luces.",
     desbloquea: "Misión 28 — El laboratorio habla" },
   { id: "28", nombre: "El laboratorio habla", fase: 3, tipo: "Reto", costoXP: 30, recompensaXP: 35, insignia: "Guardián de Sentidos", requiere: ["27"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio junta dos cosas que aprendiste por separado: un sensor que detecta, y una pantalla que informa. \u201cYa sabes sentir. Ya sabes hablar. Ahora hazlo al mismo tiempo\u201d, dice la nota.",
     objetivo: "Combinar el sensor de la ruta que elegiste (PIR o buzzer) con la pantalla OLED para mostrar un mensaje cuando se detecte algo.",
     prediccion: "¿Qué mensaje mostrarías tú si fueras el laboratorio y detectaras que alguien entró?",
     equipo: "Arduino UNO R3 · protoboard · sensor de la misión 25 o 26 · pantalla OLED de la misión 27",
     descubrimiento: "Combinar un sensor con una salida de información es la base de casi cualquier sistema de vigilancia real.",
     desbloquea: "Fase 4 — Ingeniero de Redstone" },
-  { id: "29", nombre: "El mapa de sensores", fase: 3, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+15 bloques magnéticos", mapaAnclaje: "24", requiere: [{ countAtLeast: 2, ids: ["20", "22", "24", "25", "26"] }], estadoFisico: "Futura" },
-  { id: "30", nombre: "El código secreto del sensor", fase: 3, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "Acceso anticipado a 1 sensor de Fase 4", mapaAnclaje: "27", requiere: [{ canjeTipo: "cualquiera" }], estadoFisico: "Futura" },
+  { id: "29", nombre: "El mapa de sensores", fase: 3, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+15 bloques magnéticos", mapaAnclaje: "24", requiere: [{ countAtLeast: 2, ids: ["20", "22", "24", "25", "26"] }], estadoFisico: "Pendiente" },
+  { id: "30", nombre: "El código secreto del sensor", fase: 3, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "Acceso anticipado a 1 sensor de Fase 4", mapaAnclaje: "27", requiere: [{ canjeTipo: "cualquiera" }], estadoFisico: "Pendiente" },
 
   // ---------------------------------------------------------------- FASE 4
   { id: "31", nombre: "El guardián de temperatura", fase: 4, tipo: "Principal", costoXP: 30, recompensaXP: 35, requiere: ["28"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio te devuelve al sensor de temperatura, pero ahora con una misión distinta: \u201cMedir ya no alcanza\u201d, dice la nota. \u201cAhora hay que decidir qué hacer con lo que mides.\u201d",
     objetivo: "Programar una decisión automática: si la temperatura supera un valor, activar una alerta (LED, buzzer o mensaje en pantalla).",
     prediccion: "¿Qué temperatura te parece razonable usar como límite de alerta?",
@@ -342,7 +341,7 @@ const MISSIONS = [
     descubrimiento: "Un sistema inteligente no solo mide: compara lo que mide contra una condición, y actúa según el resultado.",
     desbloquea: "Misión 32 — La máquina de decisiones" },
   { id: "32", nombre: "La máquina de decisiones", fase: 4, tipo: "Principal", costoXP: 30, recompensaXP: 35, requiere: ["31"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio complica el reto: \u201cUna sola condición ya la dominas. ¿Y si hay varias, y cada una lleva a algo distinto?\u201d",
     objetivo: "Programar varias condiciones encadenadas que reaccionen distinto según distintos rangos de un mismo sensor.",
     prediccion: "¿Cuántas \u2018zonas\u2019 distintas te gustaría crear? ¿Fría, normal, caliente?",
@@ -350,7 +349,7 @@ const MISSIONS = [
     descubrimiento: "Las decisiones en cadena permiten que un mismo programa reaccione de formas distintas según la situación exacta.",
     desbloquea: "Misión 33 — Si pasa esto..." },
   { id: "33", nombre: "Si pasa esto...", fase: 4, tipo: "Principal", costoXP: 30, recompensaXP: 35, requiere: ["32"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio empieza a hablar distinto: \u201cSi pasa esto, entonces haz aquello.\u201d No es una frase nueva — es el lenguaje secreto de la automatización.",
     objetivo: "Combinar dos sensores distintos (por ejemplo luz y movimiento) para que una salida reaccione solo cuando ambas condiciones se cumplen.",
     prediccion: "¿Qué crees que debería pasar si solo una de las dos condiciones es cierta, pero no la otra?",
@@ -358,7 +357,7 @@ const MISSIONS = [
     descubrimiento: "Combinar condiciones con Y / O es lo que le da a un sistema su verdadera inteligencia.",
     desbloquea: "Misión 34 y Misión 35" },
   { id: "34", nombre: "La puerta secreta 2.0", fase: 4, tipo: "Ruta A", rutaGrupo: "fork-3", costoXP: 30, recompensaXP: 35, requiere: ["33"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio regresa a su primera puerta, pero ahora quiere algo más sofisticado. \u201cLa primera vez abriste una puerta con un botón\u201d, dice la nota. \u201cEsta vez, hazla reaccionar sola a quien se acerca.\u201d",
     objetivo: "Diseñar un sistema de \u2018puerta automática\u2019 que reaccione a un sensor de presencia con una señal clara.",
     prediccion: "¿Qué señal te parece más clara: una luz, un sonido, o un mensaje en pantalla?",
@@ -366,7 +365,7 @@ const MISSIONS = [
     descubrimiento: "La misma idea (una puerta) se puede resolver de formas muy distintas según qué componentes elijas combinar.",
     desbloquea: "Misión 36 — El detector de luz" },
   { id: "35", nombre: "Alarma de intrusos", fase: 4, tipo: "Ruta B", rutaGrupo: "fork-3", costoXP: 30, recompensaXP: 35, requiere: ["33"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "En vez de una puerta amable, el laboratorio te reta con algo más serio: \u201cConstruye una alarma real, de las que no se pueden ignorar.\u201d",
     objetivo: "Construir una alarma que combine sensor de presencia, LED y buzzer, activada de forma automática.",
     prediccion: "¿Qué patrón de alarma te parece más urgente: luz fija + sonido intermitente, o al revés?",
@@ -374,7 +373,7 @@ const MISSIONS = [
     descubrimiento: "Una buena alarma combina varias señales a la vez, para que sea imposible no notarla.",
     desbloquea: "Misión 36 — El detector de luz" },
   { id: "36", nombre: "El detector de luz", fase: 4, tipo: "Principal", costoXP: 30, recompensaXP: 35, requiere: [{ anyOf: ["34", "35"] }],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio junta ahora todo lo aprendido sobre luz y sobre decisiones. \u201cYa sabes medir la luz. Ya sabes decidir. Es momento de que decidas basándote en luz de verdad.\u201d",
     objetivo: "Programar un sistema que tome una decisión distinta según distintos niveles de luz (oscuro, penumbra, luz plena).",
     prediccion: "¿Qué acción distinta debería pasar en cada uno de esos tres niveles?",
@@ -382,7 +381,7 @@ const MISSIONS = [
     descubrimiento: "Un mismo sensor puede generar más de dos decisiones si divides su rango de valores en zonas.",
     desbloquea: "Misión 37 — El motor cobra vida" },
   { id: "37", nombre: "El motor cobra vida", fase: 4, tipo: "Especial", costoXP: 40, recompensaXP: 45, elementoAdquiere: "Motor + hélice", insignia: "Domador del Movimiento", requiere: ["36"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "Sobre la mesa aparece algo distinto a todo lo anterior: un pequeño motor con una hélice. Una nota, más seria que las demás, dice: \u201cEsto no es una luz ni un sonido. Esto se mueve. Y lo que se mueve, se respeta.\u201d",
     objetivo: "Usar el relé para encender y apagar el motor de forma segura, controlado por el Arduino UNO R3.",
     prediccion: "¿Por qué crees que el laboratorio insiste tanto en la seguridad justo en esta misión?",
@@ -390,7 +389,7 @@ const MISSIONS = [
     descubrimiento: "El motor nunca se conecta directo a un pin digital: siempre a través del relé, que protege al Arduino UNO R3 de la energía real que mueve el motor.",
     desbloquea: "Misión 38 — La máquina automática" },
   { id: "38", nombre: "La máquina automática", fase: 4, tipo: "Principal", costoXP: 30, recompensaXP: 35, requiere: ["37"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio te da su reto más completo hasta ahora: \u201cSiente. Decide. Actúa. Eso es una máquina automática de verdad.\u201d",
     objetivo: "Construir un sistema donde un sensor detecte algo, el programa decida, y el motor (u otra salida) actúe en consecuencia.",
     prediccion: "¿Qué situación te gustaría que activara el motor automáticamente?",
@@ -398,18 +397,18 @@ const MISSIONS = [
     descubrimiento: "Sentir, decidir y actuar en cadena es, en el fondo, la misma idea detrás de cualquier máquina automática real.",
     desbloquea: "Misión 39 — El circuito misterioso" },
   { id: "39", nombre: "El circuito misterioso", fase: 4, tipo: "Reto", costoXP: 35, recompensaXP: 40, insignia: "Detective de Circuitos", requiere: ["38"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "Algo en el laboratorio no funciona como debería. El laboratorio no te dice qué está mal: \u201cUn buen ingeniero no solo construye. También sabe encontrar el error.\u201d",
     objetivo: "Diagnosticar y corregir un circuito o código con una falla preparada a propósito por el supervisor.",
     prediccion: "Antes de tocar nada: ¿qué revisarías primero, el circuito o el código?",
     equipo: "Cualquier circuito ya armado, con una falla intencional preparada por el supervisor",
     descubrimiento: "Diagnosticar es una habilidad tan importante como construir: revisar por partes, no adivinar.",
     desbloquea: "Fase 5 — Inventor" },
-  { id: "40", nombre: "La fábrica de piezas", fase: 4, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+20 bloques magnéticos", requiere: ["37"], estadoFisico: "Futura" },
+  { id: "40", nombre: "La fábrica de piezas", fase: 4, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+20 bloques magnéticos", requiere: ["37"], estadoFisico: "Pendiente" },
 
   // ---------------------------------------------------------------- FASE 5
   { id: "41", nombre: "El reto de los tres componentes", fase: 5, tipo: "Reto", costoXP: 35, recompensaXP: 40, requiere: ["39"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio te entrega una caja mezclada, sin instrucciones: solo tres componentes al azar. \u201cNo te voy a decir cuáles combinar\u201d, dice la nota. \u201cEso lo decides tú.\u201d",
     objetivo: "Elegir (o dejar que el supervisor elija al azar) tres componentes distintos y diseñar algo funcional que los use juntos.",
     prediccion: "¿Qué combinación de tres componentes te parecería la más difícil de unir?",
@@ -417,7 +416,7 @@ const MISSIONS = [
     descubrimiento: "Diseñar con restricciones — usar solo lo que tienes, no lo que querrías tener — es una habilidad real de ingeniería.",
     desbloquea: "Misión 42 — La máquina de reacción" },
   { id: "42", nombre: "La máquina de reacción", fase: 5, tipo: "Reto", costoXP: 35, recompensaXP: 40, insignia: "Velocista del Laboratorio", requiere: ["41"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio propone un juego: \u201c¿Qué tan rápido puede reaccionar tu máquina?\u201d No se trata de qué tan lista es, sino de qué tan rápido actúa.",
     objetivo: "Construir un sistema que mida el tiempo de reacción de una persona (por ejemplo, desde que se enciende una luz hasta que se presiona un botón).",
     prediccion: "¿Qué tan rápido crees que puedes reaccionar tú? ¿Y el laboratorio, qué tan rápido puede medirlo?",
@@ -425,22 +424,22 @@ const MISSIONS = [
     descubrimiento: "Medir el tiempo entre dos eventos es una de las bases de los videojuegos y de muchos sistemas de seguridad reales.",
     desbloquea: "Misión 43 — El desafío de los sensores" },
   { id: "43", nombre: "El desafío de los sensores", fase: 5, tipo: "Reto", costoXP: 35, recompensaXP: 40, insignia: "Combinador Maestro", requiere: ["42"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio te reta una última vez antes del gran proyecto: \u201cDos sensores. Una sola máquina. Tú decides cómo se combinan.\u201d",
     objetivo: "Diseñar un sistema propio que combine dos sensores distintos de forma creativa, sin instrucciones paso a paso.",
     prediccion: "¿Qué dos sensores te parecen más interesantes de combinar, y por qué?",
     equipo: "Dos sensores a elección, entre los ya desbloqueados",
     descubrimiento: "Llegado este punto, ya tienes todas las piezas para inventar — el reto ya no es aprender, es decidir.",
     desbloquea: "Misión 46 — El gran proyecto" },
-  { id: "44", nombre: "La máquina inútil", fase: 5, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+15 bloques magnéticos", requiere: ["41"], estadoFisico: "Futura" },
+  { id: "44", nombre: "La máquina inútil", fase: 5, tipo: "Bonus", costoXP: 0, recompensaXP: 20, elementoAdquiere: "+15 bloques magnéticos", requiere: ["41"], estadoFisico: "Pendiente" },
   { id: "45", nombre: "El invento imposible", fase: 5, tipo: "Secreta", costoXP: 0, recompensaXP: 40, mapaAnclaje: "43", requiere: ["44"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "No hay nota esta vez. Solo una pregunta escrita a mano, casi escondida: \u201c¿Qué inventarías si nadie te dijera que es imposible?\u201d",
     objetivo: "Inventar algo que creas que \u2018no se puede hacer\u2019 con el kit, y descubrir hasta dónde puedes llegar intentándolo.",
     equipo: "Cualquier componente del kit, sin restricciones",
     descubrimiento: "Algunas de las mejores ideas nacen de intentar algo que parecía imposible." },
   { id: "46", nombre: "El gran proyecto", fase: 5, tipo: "Final", costoXP: 50, recompensaXP: 60, elementoAdquiere: "Insignia Maestro del Laboratorio (borrador)", insignia: "Inventor Certificado", requiere: ["43"],
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     historia: "El laboratorio se queda en silencio por primera vez. No hay más pistas, ni predicciones, ni protocolos. Solo una hoja en blanco y una pregunta: \u201cCon todo lo que sabes, ¿qué vas a construir?\u201d",
     objetivo: "Diseñar y construir tu propio proyecto final: debe incluir al menos una entrada, un sensor, una salida y una decisión programada, usando los bloques magnéticos para darle una estructura física.",
     prediccion: "Antes de empezar: dibuja o describe tu idea completa, antes de tocar un solo cable.",
@@ -449,7 +448,7 @@ const MISSIONS = [
     desbloquea: "Misión 47 — El laboratorio es tuyo" },
   {
     id: "47", nombre: "El laboratorio es tuyo", fase: 5, tipo: "Final secreto",
-    estadoFisico: "Futura",
+    estadoFisico: "Pendiente",
     costoXP: 0, recompensaXP: 100, insignia: "Maestro del Laboratorio",
     elementoAdquiere: "Modo Creativo + acceso a los 100 bloques",
     requiere: ["46"],
